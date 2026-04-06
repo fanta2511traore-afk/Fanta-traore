@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router';
-import { useBooking } from '../context/BookingContext';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Button } from '../components/ui/button';
+import { useNavigate } from 'react-router-dom';
+import { useBooking } from '../../context/BookingContext';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
+import { Button } from '../../components/ui/button';
 import { CheckCircle2, Calendar, Users, Mail, Phone } from 'lucide-react';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
@@ -25,6 +25,11 @@ export function ConfirmationPage() {
   }, [lastBooking, navigate]);
 
   if (!lastBooking) {
+    return null;
+  }
+
+  const customerInfo = lastBooking.customerInfo;
+  if (!customerInfo) {
     return null;
   }
 
@@ -95,20 +100,20 @@ export function ConfirmationPage() {
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-sm">
                   <span className="text-muted-foreground">Nom:</span>
-                  <span>{lastBooking.customerInfo.firstName} {lastBooking.customerInfo.lastName}</span>
+                  <span>{customerInfo.firstName} {customerInfo.lastName}</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Mail className="h-4 w-4 text-muted-foreground" />
-                  <span>{lastBooking.customerInfo.email}</span>
+                  <span>{customerInfo.email}</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Phone className="h-4 w-4 text-muted-foreground" />
-                  <span>{lastBooking.customerInfo.phone}</span>
+                  <span>{customerInfo.phone}</span>
                 </div>
-                {lastBooking.customerInfo.specialRequests && (
+                {customerInfo.specialRequests && (
                   <div className="mt-3 p-3 bg-muted rounded-md">
                     <p className="text-xs text-muted-foreground mb-1">Demandes spéciales:</p>
-                    <p className="text-sm">{lastBooking.customerInfo.specialRequests}</p>
+                    <p className="text-sm">{customerInfo.specialRequests}</p>
                   </div>
                 )}
               </div>
@@ -127,7 +132,7 @@ export function ConfirmationPage() {
         <Card className="bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">
           <CardContent className="pt-6">
             <p className="text-sm">
-              Un email de confirmation a été envoyé à <strong>{lastBooking.customerInfo.email}</strong>
+              Un email de confirmation a été envoyé à <strong>{customerInfo.email}</strong>
             </p>
             <p className="text-xs text-muted-foreground mt-2">
               Vous pouvez consulter cette réservation dans la section "Mes réservations"

@@ -1,17 +1,17 @@
 import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router';
-import { mockRooms } from '../data/mockRooms';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { Badge } from '../components/ui/badge';
-import { Calendar } from '../components/ui/calendar';
-import { Label } from '../components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { ImageWithFallback } from '../components/ImageWithFallback';
+import { useParams, useNavigate } from 'react-router-dom';
+import { mockRooms } from '../../data/mockRooms';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
+import { Button } from '../../components/ui/button';
+import { Badge } from '../../components/ui/badge';
+import { Calendar } from '../../components/ui/calendar';
+import { Label } from '../../components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/ui/select';
+import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { ArrowLeft, Users, Maximize2, Check, Calendar as CalendarIcon } from 'lucide-react';
-import { useBooking } from '../context/BookingContext';
+import { useBooking } from '../../context/BookingContext';
 import { toast } from 'sonner';
-import { Popover, PopoverContent, PopoverTrigger } from '../components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '../../components/ui/popover';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 
@@ -27,11 +27,11 @@ const imageMap: Record<string, string> = {
 };
 
 export function RoomDetails() {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { startBooking, calculateNights } = useBooking();
 
-  const room = mockRooms.find(r => r.id === id);
+  const room = id ? mockRooms.find((r) => r.id === id) : undefined;
 
   const [checkInDate, setCheckInDate] = useState<Date | undefined>();
   const [checkOutDate, setCheckOutDate] = useState<Date | undefined>();
@@ -112,7 +112,7 @@ export function RoomDetails() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-3">
-                {room.amenities.map((amenity) => (
+                {room.amenities.map((amenity: string) => (
                   <div key={amenity} className="flex items-center gap-2">
                     <Check className="h-4 w-4 text-green-600" />
                     <span className="text-sm">{amenity}</span>
@@ -165,7 +165,7 @@ export function RoomDetails() {
                       mode="single"
                       selected={checkInDate}
                       onSelect={setCheckInDate}
-                      disabled={(date) => date < new Date()}
+                      disabled={(date: Date) => date < new Date()}
                       initialFocus
                     />
                   </PopoverContent>
@@ -187,7 +187,7 @@ export function RoomDetails() {
                       mode="single"
                       selected={checkOutDate}
                       onSelect={setCheckOutDate}
-                      disabled={(date) => date < new Date() || (checkInDate ? date <= checkInDate : false)}
+                      disabled={(date: Date) => date < new Date() || (checkInDate ? date <= checkInDate : false)}
                       initialFocus
                     />
                   </PopoverContent>
@@ -197,7 +197,7 @@ export function RoomDetails() {
               {/* Nombre de personnes */}
               <div className="space-y-2">
                 <Label>Nombre de personnes</Label>
-                <Select value={guests.toString()} onValueChange={(v) => setGuests(parseInt(v))}>
+                <Select value={guests.toString()} onValueChange={(v: string) => setGuests(parseInt(v, 10))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>

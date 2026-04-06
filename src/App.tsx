@@ -1,4 +1,3 @@
-import React from 'react';
 import { BookingProvider } from './context/BookingContext';
 import MyBookings from './pages/MyBookings';
 
